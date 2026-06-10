@@ -20,6 +20,9 @@ class TravelRouteSerializer(serializers.ModelSerializer):
     estimated_cost = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
     enrolled_count = serializers.IntegerField(read_only=True)
     group_progress = serializers.IntegerField(read_only=True)
+    remaining_to_form = serializers.IntegerField(read_only=True)
+    is_full = serializers.BooleanField(read_only=True)
+    spots_left = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = TravelRoute
@@ -40,6 +43,9 @@ class TravelRouteSerializer(serializers.ModelSerializer):
             "status_label",
             "enrolled_count",
             "group_progress",
+            "remaining_to_form",
+            "is_full",
+            "spots_left",
             "description",
             "stops",
         ]

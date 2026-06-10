@@ -48,6 +48,18 @@ class TravelRoute(models.Model):
             return 100
         return min(round(self.enrolled_count / self.min_group_size * 100), 100)
 
+    @property
+    def remaining_to_form(self):
+        return max(self.min_group_size - self.enrolled_count, 0)
+
+    @property
+    def is_full(self):
+        return self.enrolled_count >= self.max_group_size
+
+    @property
+    def spots_left(self):
+        return max(self.max_group_size - self.enrolled_count, 0)
+
 
 class RouteStop(models.Model):
     route = models.ForeignKey(TravelRoute, related_name="stops", on_delete=models.CASCADE)
